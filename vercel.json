@@ -15,6 +15,6 @@
     { "source": "/notifications", "destination": "/notifications.html" },
     { "source": "/kyc", "destination": "/kyc.html" },
     { "source": "/support", "destination": "/support.html" },
-    { "source": "/swap", "destination": "/swap.html" },
+    { "source": "/swap", "destination": "/swap.html" }
   ]
 }
