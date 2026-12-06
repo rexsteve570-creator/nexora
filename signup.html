@@ -107,6 +107,23 @@ input[type="text"]:focus,input[type="email"]:focus,input[type="password"]:focus{
 @media(max-width:380px){.captcha-box canvas{width:140px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1587472176474614');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1587472176474614&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 
 <body>
@@ -615,6 +632,9 @@ signupForm.addEventListener("submit", async event => {
     });
 
     if(error) throw error;
+    if(data && data.user && typeof fbq === "function"){
+  fbq("track", "CompleteRegistration");
+}
 
     /* With email confirmation enabled, Supabase returns a user without a
        session, so show the confirmation screen. If a session is returned,
